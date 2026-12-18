@@ -41,7 +41,16 @@
   </div>
   <script>
     var DESTINO = "https://quotes-spectacular-ever-filed.trycloudflare.com";
-    setTimeout(function(){ window.location.replace(DESTINO); }, 900);
+    var ALVO = DESTINO;
+    try {
+      var id = new URLSearchParams(window.location.search).get("validar");
+      if (id) ALVO = DESTINO + "/validar/" + encodeURIComponent(id);
+    } catch (e) {}
+    var meta = document.querySelector('meta[http-equiv="refresh"]');
+    if (meta) meta.setAttribute("content", "1; url=" + ALVO);
+    var btn = document.getElementById("entrar");
+    if (btn) btn.href = ALVO;
+    setTimeout(function(){ window.location.replace(ALVO); }, 300);
   </script>
 </body>
 </html>
